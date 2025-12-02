@@ -2,22 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Crear un usuario de prueba
         User::factory()->create([
-            'name' => 'Test User',
+            'nombre' => 'Test User',
             'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+            'id_rol' => 1, // Asegúrate de que exista el rol con id 1
         ]);
+
+        // Llamar a otros seeders
+        $this->call(SensorSeeder::class);
     }
 }
